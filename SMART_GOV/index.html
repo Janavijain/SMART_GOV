@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SmartGov — Intelligent Scheme Discovery</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- AMBIENT BG -->
+<div class="ambient" aria-hidden="true">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" role="navigation">
+  <div class="nav-brand">
+    <div class="brand-icon"><i class="fas fa-landmark"></i></div>
+    <div>
+      <span class="brand-name">SmartGov</span>
+      <span class="brand-sub">Scheme Discovery AI</span>
+    </div>
+  </div>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="showPage('home')">Home</button>
+    <button class="nav-link" onclick="showPage('eligibility')">Check Eligibility</button>
+    <button class="nav-link" onclick="showPage('schemes')">Browse Schemes</button>
+    <button class="nav-link" onclick="showPage('chatbot')">AI Assistant</button>
+    <button class="nav-link" onclick="showPage('dashboard')">Dashboard</button>
+  </div>
+  <div class="nav-actions">
+    <select id="lang-select" class="lang-btn" onchange="switchLang(this.value)" aria-label="Select language">
+      <option value="en">🇮🇳 English</option>
+      <option value="hi">हिंदी</option>
+      <option value="mr">मराठी</option>
+    </select>
+    <button class="btn-login" onclick="showPage('login')"><i class="fas fa-user"></i> Login</button>
+  </div>
+</nav>
+
+<main id="app">
+
+  <!-- ══════════════════════════════
+       HOME PAGE
+  ══════════════════════════════ -->
+  <div id="page-home" class="page active">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-badge"><i class="fas fa-robot"></i> AI-Powered · Multilingual · Eligibility-Aware</div>
+        <h1 class="hero-title">Discover Government<br/><span class="gradient-text">Schemes Made for You</span></h1>
+        <p class="hero-desc">SmartGov uses intelligent eligibility matching to connect citizens with the right government jobs, scholarships, and welfare schemes — in their own language.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="showPage('eligibility')"><i class="fas fa-search"></i> Check My Eligibility</button>
+          <button class="btn-ghost" onclick="showPage('chatbot')"><i class="fas fa-comments"></i> Ask AI Assistant</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong id="c-schemes">2,400+</strong><span>Active Schemes</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><strong>12 Lakh+</strong><span>Citizens Helped</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><strong>3 Languages</strong><span>Supported</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card-stack">
+          <div class="hcard hcard1">
+            <div class="hcard-icon" style="background:#dbeafe"><i class="fas fa-graduation-cap" style="color:#2563eb"></i></div>
+            <div><strong>PM Scholarship</strong><small>Education · Up to ₹1,20,000/yr</small></div>
+            <span class="hcard-badge eligible">✓ Eligible</span>
+          </div>
+          <div class="hcard hcard2">
+            <div class="hcard-icon" style="background:#dcfce7"><i class="fas fa-briefcase" style="color:#16a34a"></i></div>
+            <div><strong>NCS Employment</strong><small>Jobs · 50,000+ openings</small></div>
+            <span class="hcard-badge partial">~ Partial</span>
+          </div>
+          <div class="hcard hcard3">
+            <div class="hcard-icon" style="background:#fef9c3"><i class="fas fa-hand-holding-heart" style="color:#ca8a04"></i></div>
+            <div><strong>PM-KISAN Yojana</strong><small>Welfare · ₹6,000/yr</small></div>
+            <span class="hcard-badge eligible">✓ Eligible</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section">
+      <div class="section-label">How It Works</div>
+      <h2 class="section-title">Three Steps to Your Benefits</h2>
+      <div class="steps-row">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div class="step-icon"><i class="fas fa-id-card"></i></div>
+          <h3>Build Your Profile</h3>
+          <p>Enter your age, income, education, category, and location. Your data is used only for eligibility matching.</p>
+        </div>
+        <div class="step-arrow"><i class="fas fa-arrow-right"></i></div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div class="step-icon"><i class="fas fa-microchip"></i></div>
+          <h3>AI Eligibility Matching</h3>
+          <p>Our weighted multi-criteria engine scores each scheme against your profile with full transparency.</p>
+        </div>
+        <div class="step-arrow"><i class="fas fa-arrow-right"></i></div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div class="step-icon"><i class="fas fa-list-check"></i></div>
+          <h3>Get Recommendations</h3>
+          <p>Receive ranked scheme suggestions with eligibility scores, deadlines, and direct application links.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="section">
+      <div class="section-label">Scheme Categories</div>
+      <h2 class="section-title">Explore by Domain</h2>
+      <div class="cat-grid">
+        <div class="cat-card" onclick="filterSchemes('scholarship'); showPage('schemes')">
+          <div class="cat-icon" style="--c:#2563eb"><i class="fas fa-graduation-cap"></i></div>
+          <h3>Scholarships</h3>
+          <p>Education funding for students from all backgrounds</p>
+          <span class="cat-count">840+ schemes</span>
+        </div>
+        <div class="cat-card" onclick="filterSchemes('job'); showPage('schemes')">
+          <div class="cat-icon" style="--c:#16a34a"><i class="fas fa-briefcase"></i></div>
+          <h3>Government Jobs</h3>
+          <p>Central & state employment opportunities</p>
+          <span class="cat-count">320+ openings</span>
+        </div>
+        <div class="cat-card" onclick="filterSchemes('welfare'); showPage('schemes')">
+          <div class="cat-icon" style="--c:#dc2626"><i class="fas fa-hand-holding-heart"></i></div>
+          <h3>Welfare Schemes</h3>
+          <p>Financial aid, housing, health, and food security</p>
+          <span class="cat-count">1,200+ schemes</span>
+        </div>
+        <div class="cat-card" onclick="filterSchemes('skill'); showPage('schemes')">
+          <div class="cat-icon" style="--c:#7c3aed"><i class="fas fa-tools"></i></div>
+          <h3>Skill Development</h3>
+          <p>Training programs and vocational certification</p>
+          <span class="cat-count">180+ programs</span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ══════════════════════════════
+       ELIGIBILITY PAGE
+  ══════════════════════════════ -->
+  <div id="page-eligibility" class="page">
+    <div class="page-header">
+      <h1 class="page-title">Check Your Eligibility</h1>
+      <p class="page-sub">Fill your profile and our AI will match you with relevant schemes instantly.</p>
+    </div>
+
+    <div class="eligibility-layout">
+      <!-- Form -->
+      <div class="elig-form-wrap">
+        <form id="eligibility-form" class="elig-form">
+
+          <div class="form-section">
+            <div class="form-section-title"><i class="fas fa-user"></i> Personal Details</div>
+            <div class="form-row">
+              <div class="field">
+                <label for="e-fullname">Full Name</label>
+                <input type="text" id="e-fullname" placeholder="Enter your full name"/>
+              </div>
+              <div class="field">
+                <label for="e-age">Age *</label>
+                <input type="number" id="e-age" placeholder="e.g. 24" min="5" max="100" required/>
+                <span class="ferr" id="err-age"></span>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="e-gender">Gender *</label>
+                <select id="e-gender" required>
+                  <option value="">Select gender</option>
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                  <option value="other">Other / Prefer not to say</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="e-state">State *</label>
+                <select id="e-state" required>
+                  <option value="">Select state</option>
+                  <option value="maharashtra">Maharashtra</option>
+                  <option value="delhi">Delhi</option>
+                  <option value="up">Uttar Pradesh</option>
+                  <option value="karnataka">Karnataka</option>
+                  <option value="tamilnadu">Tamil Nadu</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="form-section-title"><i class="fas fa-rupee-sign"></i> Financial Details</div>
+            <div class="form-row">
+              <div class="field">
+                <label for="e-income">Annual Family Income (₹) *</label>
+                <input type="number" id="e-income" placeholder="e.g. 250000" min="0" required/>
+                <span class="ferr" id="err-income"></span>
+              </div>
+              <div class="field">
+                <label for="e-category">Social Category *</label>
+                <select id="e-category" required>
+                  <option value="">Select category</option>
+                  <option value="general">General</option>
+                  <option value="obc">OBC</option>
+                  <option value="sc">SC</option>
+                  <option value="st">ST</option>
+                  <option value="ews">EWS</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="form-section-title"><i class="fas fa-book"></i> Education & Employment</div>
+            <div class="form-row">
+              <div class="field">
+                <label for="e-edu">Highest Education *</label>
+                <select id="e-edu" required>
+                  <option value="">Select education</option>
+                  <option value="below10">Below 10th</option>
+                  <option value="10th">10th Pass</option>
+                  <option value="12th">12th Pass</option>
+                  <option value="graduate">Graduate</option>
+                  <option value="postgraduate">Post Graduate</option>
+                  <option value="phd">PhD</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="e-employ">Employment Status *</label>
+                <select id="e-employ" required>
+                  <option value="">Select status</option>
+                  <option value="student">Student</option>
+                  <option value="unemployed">Unemployed</option>
+                  <option value="employed">Employed (Private)</option>
+                  <option value="govt">Employed (Govt)</option>
+                  <option value="selfemployed">Self-Employed / Farmer</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="form-section-title"><i class="fas fa-sliders"></i> Additional Criteria</div>
+            <div class="checkbox-tiles">
+              <label class="ctile"><input type="checkbox" name="extra" value="disability"/><span><i class="fas fa-wheelchair"></i> Person with Disability</span></label>
+              <label class="ctile"><input type="checkbox" name="extra" value="minority"/><span><i class="fas fa-star-and-crescent"></i> Minority Community</span></label>
+              <label class="ctile"><input type="checkbox" name="extra" value="bpl"/><span><i class="fas fa-home"></i> Below Poverty Line</span></label>
+              <label class="ctile"><input type="checkbox" name="extra" value="exserviceman"/><span><i class="fas fa-medal"></i> Ex-Serviceman / Ward</span></label>
+            </div>
+          </div>
+
+          <!-- Profile completeness bar -->
+          <div class="completeness-wrap">
+            <div class="completeness-label">Profile Completeness <span id="complete-pct">0%</span></div>
+            <div class="completeness-bar"><div id="complete-fill" class="completeness-fill"></div></div>
+            <small id="complete-msg">Fill at least 70% to get recommendations</small>
+          </div>
+
+          <button type="button" class="btn-primary full" id="check-btn" onclick="runEligibility()">
+            <i class="fas fa-microchip"></i> Run Eligibility Check
+          </button>
+        </form>
+      </div>
+
+      <!-- Results panel -->
+      <div class="elig-results" id="elig-results">
+        <div class="results-placeholder" id="results-placeholder">
+          <i class="fas fa-search-plus"></i>
+          <p>Fill your profile and click <strong>Run Eligibility Check</strong> to see matched schemes.</p>
+        </div>
+        <div id="results-content" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       SCHEMES BROWSER
+  ══════════════════════════════ -->
+  <div id="page-schemes" class="page">
+    <div class="page-header">
+      <h1 class="page-title">Browse Schemes</h1>
+      <p class="page-sub">Explore all available government jobs, scholarships, and welfare schemes.</p>
+    </div>
+
+    <div class="schemes-toolbar">
+      <input type="search" id="scheme-search" placeholder="🔍  Search schemes, keywords..." oninput="searchSchemes(this.value)"/>
+      <div class="filter-pills" id="filter-pills">
+        <button class="pill active" onclick="filterSchemes('all', this)">All</button>
+        <button class="pill" onclick="filterSchemes('scholarship', this)">Scholarships</button>
+        <button class="pill" onclick="filterSchemes('job', this)">Jobs</button>
+        <button class="pill" onclick="filterSchemes('welfare', this)">Welfare</button>
+        <button class="pill" onclick="filterSchemes('skill', this)">Skill Dev</button>
+      </div>
+    </div>
+
+    <div id="schemes-grid" class="schemes-grid"></div>
+  </div>
+
+  <!-- ══════════════════════════════
+       AI CHATBOT
+  ══════════════════════════════ -->
+  <div id="page-chatbot" class="page">
+    <div class="page-header">
+      <h1 class="page-title">AI Assistant</h1>
+      <p class="page-sub">Ask about schemes, eligibility, documents, or application steps in your language.</p>
+    </div>
+
+    <div class="chat-layout">
+      <div class="chat-sidebar">
+        <div class="chat-sidebar-title">Quick Topics</div>
+        <button class="quick-q" onclick="sendQuick('What scholarships am I eligible for?')">🎓 Scholarship eligibility</button>
+        <button class="quick-q" onclick="sendQuick('How to apply for PM-KISAN Yojana?')">🌾 PM-KISAN application</button>
+        <button class="quick-q" onclick="sendQuick('Documents needed for OBC certificate?')">📄 Required documents</button>
+        <button class="quick-q" onclick="sendQuick('Government jobs for graduates in Maharashtra')">💼 Jobs for graduates</button>
+        <button class="quick-q" onclick="sendQuick('Welfare schemes for women below poverty line')">👩 Women welfare schemes</button>
+        <button class="quick-q" onclick="sendQuick('Skill development programs for unemployed youth')">🛠 Skill programs</button>
+
+        <div class="chat-sidebar-title" style="margin-top:1.5rem">Language</div>
+        <div class="chat-lang-btns">
+          <button class="chat-lang active" onclick="setChatLang('en', this)">English</button>
+          <button class="chat-lang" onclick="setChatLang('hi', this)">हिंदी</button>
+          <button class="chat-lang" onclick="setChatLang('mr', this)">मराठी</button>
+        </div>
+      </div>
+
+      <div class="chat-main">
+        <div class="chat-window" id="chat-window">
+          <div class="chat-msg bot">
+            <div class="msg-avatar bot-avatar"><i class="fas fa-robot"></i></div>
+            <div class="msg-bubble">
+              <p>Hello! I'm the SmartGov AI Assistant. I can help you discover government schemes, check eligibility, explain application steps, and more.</p>
+              <p style="margin-top:.5rem">What would you like to know today?</p>
+              <span class="msg-time">Now</span>
+            </div>
+          </div>
+        </div>
+        <div class="chat-input-row">
+          <input type="text" id="chat-input" placeholder="Type your question here..." onkeydown="if(event.key==='Enter') sendChat()"/>
+          <button class="btn-send" onclick="sendChat()" title="Send message"><i class="fas fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       DASHBOARD
+  ══════════════════════════════ -->
+  <div id="page-dashboard" class="page">
+    <div class="page-header">
+      <h1 class="page-title">My Dashboard</h1>
+      <p class="page-sub">Your saved schemes, applications, and eligibility history at a glance.</p>
+    </div>
+
+    <div class="dash-stats">
+      <div class="dash-stat"><i class="fas fa-check-circle"></i><div><strong id="ds-eligible">0</strong><span>Eligible Schemes</span></div></div>
+      <div class="dash-stat"><i class="fas fa-bookmark"></i><div><strong id="ds-saved">0</strong><span>Saved</span></div></div>
+      <div class="dash-stat"><i class="fas fa-file-alt"></i><div><strong id="ds-applied">0</strong><span>Applied</span></div></div>
+      <div class="dash-stat"><i class="fas fa-clock"></i><div><strong id="ds-deadline">3</strong><span>Closing Soon</span></div></div>
+    </div>
+
+    <div class="dash-grid">
+      <div class="dash-panel">
+        <div class="dash-panel-title"><i class="fas fa-star"></i> Top Recommendations</div>
+        <div id="dash-recs" class="dash-recs-list">
+          <div class="dash-empty"><i class="fas fa-search"></i><p>Run eligibility check first to see recommendations</p><button class="btn-primary" style="margin-top:.75rem;padding:.5rem 1.25rem;font-size:.85rem" onclick="showPage('eligibility')">Check Eligibility</button></div>
+        </div>
+      </div>
+      <div class="dash-panel">
+        <div class="dash-panel-title"><i class="fas fa-bookmark"></i> Saved Schemes</div>
+        <div id="dash-saved-list" class="dash-recs-list">
+          <div class="dash-empty"><i class="fas fa-bookmark"></i><p>No saved schemes yet. Browse schemes and save the ones that interest you.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       LOGIN PAGE
+  ══════════════════════════════ -->
+  <div id="page-login" class="page">
+    <div class="auth-wrap">
+      <div class="auth-box">
+        <div class="auth-logo"><div class="brand-icon large"><i class="fas fa-landmark"></i></div><span>SmartGov</span></div>
+        <h2>Welcome Back</h2>
+        <p class="auth-sub">Sign in to access your personalised scheme recommendations</p>
+        <div class="auth-tabs">
+          <button class="auth-tab active" onclick="switchAuth('login', this)">Sign In</button>
+          <button class="auth-tab" onclick="switchAuth('register', this)">Register</button>
+        </div>
+
+        <!-- Login form -->
+        <div id="auth-login">
+          <div class="field"><label for="l-email">Email / Mobile</label><input type="text" id="l-email" placeholder="Enter email or mobile number"/></div>
+          <div class="field"><label for="l-pass">Password</label><input type="password" id="l-pass" placeholder="Enter password"/></div>
+          <button class="btn-primary full" style="margin-top:1.25rem" onclick="doLogin()"><i class="fas fa-sign-in-alt"></i> Sign In</button>
+          <p class="auth-note">Demo: any email + any password</p>
+        </div>
+
+        <!-- Register form -->
+        <div id="auth-register" style="display:none">
+          <div class="form-row">
+            <div class="field"><label>First Name</label><input type="text" id="r-fname" placeholder="First name"/></div>
+            <div class="field"><label>Last Name</label><input type="text" id="r-lname" placeholder="Last name"/></div>
+          </div>
+          <div class="field"><label>Email</label><input type="email" id="r-email" placeholder="your@email.com"/></div>
+          <div class="field"><label>Mobile</label><input type="tel" id="r-mobile" placeholder="+91 XXXXX XXXXX"/></div>
+          <div class="field"><label>Password</label><input type="password" id="r-pass" placeholder="Create password"/></div>
+          <button class="btn-primary full" style="margin-top:1.25rem" onclick="doRegister()"><i class="fas fa-user-plus"></i> Create Account</button>
+        </div>
+
+        <div id="auth-toast" class="auth-toast" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- SCHEME DETAIL MODAL -->
+<div id="scheme-modal" class="modal-overlay" style="display:none">
+  <div class="modal-box modal-lg">
+    <button class="modal-close-btn" onclick="closeSchemeModal()"><i class="fas fa-times"></i></button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div id="toast" class="toast" style="display:none"></div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><div class="brand-icon sm"><i class="fas fa-landmark"></i></div><span>SmartGov</span></div>
+    <p>An AI-powered platform for inclusive digital governance · Built for citizens of India</p>
+    <p class="footer-note">Prototype — Thakur College of Engineering and Technology · AI & DS Department</p>
+  </div>
+</footer>
+
+<script src="db.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
